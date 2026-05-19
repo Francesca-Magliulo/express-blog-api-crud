@@ -12,11 +12,31 @@ function show(req, res) {
 }
 
 function store(req, res) {
-    res.send('Creazione nuovo post')
+    const newPost = {
+        id: posts[posts.length - 1].id + 1,
+        title: req.body.title,
+        content: req.body.content,
+        image: req.body.image,
+        tags: req.body.tags
+    }
+    posts.push(newPost)
+    console.log(posts)
+    res.status(201).json(newPost)
 }
 
 function update(req, res) {
-    res.send(`Modifica post ${req.params.id}`)
+    const post = posts.find(
+        post => post.id === parseInt(req.params.id)
+    )
+
+    post.title = req.body.title;
+    post.content = req.body.content;
+    post.image = req.body.image;
+    post.tags = req.body.tags;
+
+    console.log(posts)
+
+    res.json(post)
 }
 
 function destroy(req, res) {
