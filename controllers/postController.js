@@ -4,10 +4,16 @@ function index(req, res) {
     res.json(posts)
 }
 
-function show(req, res) {
+function show(req, res, next) {
     const post = posts.find(
         post => post.id === parseInt(req.params.id)
     )
+
+    if (!post) {
+        const error = new Error('Post non trovato')
+        error.statusCode = 404
+        return next(error)
+    }
     res.json(post)
 }
 
